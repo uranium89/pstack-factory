@@ -1,0 +1,76 @@
+{
+  "concurrency": 3,
+  "max_rounds": 3,
+  "base_branch": "main",
+  "merge_method": "squash",
+  "runtime": "auto",
+  "labels": {
+    "queue": "factory",
+    "needs_info": "factory:needs-info",
+    "needs_human": "factory:needs-human"
+  },
+  "routing": {
+    "low":    { "code": "haiku" },
+    "medium": { "code": "sonnet" },
+    "high":   { "code": "sonnet" }
+  },
+  "surface_reviewers": {
+    "ui": { "ux": "sonnet", "ui": "haiku" },
+    "security": { "security": "opus" }
+  },
+  "runtimes": {
+    "claude": {
+      "routing": {
+        "low":    { "code": "haiku" },
+        "medium": { "code": "sonnet" },
+        "high":   { "code": "sonnet" }
+      },
+      "surface_reviewers": {
+        "ui": { "ux": "sonnet", "ui": "haiku" },
+        "security": { "security": "opus" }
+      }
+    },
+    "agy": {
+      "routing": {
+        "low":    { "code": "flash_lite" },
+        "medium": { "code": "flash" },
+        "high":   { "code": "pro" }
+      },
+      "surface_reviewers": {
+        "ui": { "ux": "flash", "ui": "flash_lite" },
+        "security": { "security": "pro" }
+      }
+    },
+    "codex": {
+      "routing": {
+        "low":    { "code": "gpt-6.2-sol" },
+        "medium": { "code": "gpt-6.2-sol" },
+        "high":   { "code": "gpt-6.2-astra" }
+      },
+      "surface_reviewers": {
+        "ui": { "ux": "gpt-6.2-sol", "ui": "gpt-6.2-sol" },
+        "security": { "security": "gpt-6.2-astra" }
+      }
+    }
+  },
+  "protected_paths": [
+    "factory/checks.sh",
+    "factory/config.json"
+  ],
+  "ports": { "base": 5100, "step": 10 },
+  "prices_usd_per_mtok": {
+    "claude-fable-5-2":      { "input": 10.0, "output": 50.0, "cache_write_5m": 12.5, "cache_write_1h": 20.0, "cache_read": 0.25 },
+    "claude-opus-5-5":       { "input": 4.0,  "output": 20.0, "cache_write_5m": 5.0,  "cache_write_1h": 8.0,  "cache_read": 0.20 },
+    "claude-sonnet-5-5":     { "input": 2.0,  "output": 10.0, "cache_write_5m": 2.5,  "cache_write_1h": 4.0,  "cache_read": 0.20 },
+    "claude-haiku-5-5":      { "input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01 },
+    "pro":                   { "input": 1.25, "output": 5.00, "cache_write_5m": 1.25,  "cache_write_1h": 1.25, "cache_read": 0.30 },
+    "flash":                 { "input": 0.075, "output": 0.30, "cache_write_5m": 0.075, "cache_write_1h": 0.075, "cache_read": 0.02 },
+    "flash_lite":            { "input": 0.0375, "output": 0.15, "cache_write_5m": 0.0375, "cache_write_1h": 0.0375, "cache_read": 0.01 },
+    "gemini-2.5-pro":        { "input": 1.25, "output": 5.00, "cache_write_5m": 1.25,  "cache_write_1h": 1.25, "cache_read": 0.30 },
+    "gemini-2.5-flash":      { "input": 0.075, "output": 0.30, "cache_write_5m": 0.075, "cache_write_1h": 0.075, "cache_read": 0.02 },
+    "gemini-2.5-flash-lite": { "input": 0.0375, "output": 0.15, "cache_write_5m": 0.0375, "cache_write_1h": 0.0375, "cache_read": 0.01 },
+    "gpt-6.2-astra":         { "input": 2.50, "output": 10.0, "cache_write_5m": 2.50,  "cache_write_1h": 2.50, "cache_read": 1.25 },
+    "gpt-6.2-sol":           { "input": 1.00, "output": 4.00, "cache_write_5m": 1.00,  "cache_write_1h": 1.00, "cache_read": 0.50 },
+    "gpt-6.1-terra":         { "input": 0.50, "output": 2.00, "cache_write_5m": 0.50,  "cache_write_1h": 0.50, "cache_read": 0.25 }
+  }
+}
